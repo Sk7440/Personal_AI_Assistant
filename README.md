@@ -67,6 +67,7 @@ Create a `.env` file in the project root:
 
 ```dotenv
 GROQ_API_KEY=your_groq_api_key
+FRONTEND_ORIGINS=https://your-portfolio.vercel.app
 ```
 
 Optional frontend configuration:
@@ -168,7 +169,9 @@ The backend allows:
 - `http://localhost:5173`
 - `http://127.0.0.1:5173`
 
-Add the deployed frontend URL to the `allow_origins` list before production deployment.
+Set the `FRONTEND_ORIGINS` environment variable on the backend to a comma-separated list of
+exact origins, for example `https://your-portfolio.vercel.app`. Local Vite origins remain
+allowed automatically.
 
 ## Vercel Deployment
 
@@ -186,6 +189,8 @@ VITE_API_BASE_URL=https://your-deployed-backend-url
 
 Redeploy after changing frontend environment variables. The FastAPI backend and Groq key must
 be deployed separately and the backend CORS configuration must include the Vercel frontend URL.
+Set `FRONTEND_ORIGINS` on the backend deployment to the exact Vercel site origin. Do not set
+`GROQ_API_KEY` as a `VITE_` variable or expose it to the frontend.
 
 ## Build
 
